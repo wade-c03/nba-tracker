@@ -2,7 +2,7 @@
 
 Pick an NBA team to see its roster and schedule, click a player to see his stats, look up scores for any date, and rate games. Ratings are saved in MongoDB.
 
-Group members: _add your names here_
+Group members: Wade Chiddick, Karlens Pierre
 
 ## How to run
 
