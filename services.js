@@ -52,7 +52,7 @@ function getRatings() {
 // If anything is wrong, returns a failed Promise with a 400 error
 // so the controller's .catch sends the error messages back.
 // If it's valid, passes it to the data layer to save in MongoDB.
-function addRating(rating) {function addRating(rating) {
+function addRating(rating) {
   const check = checkRating(rating);
   if (!check.valid) {
     return fail(makeError(400, "Please fix the errors below.", check.errors));
