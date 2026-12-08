@@ -6,12 +6,13 @@ function makeError(status, message, errors) {
   error.errors = errors;
   return error;
 }
-
+//makes a new promise that always fails immediatly 
 function fail(error) {
   return new Promise((resolve, reject) => reject(error));
 }
 
 // Server-side validation
+// we check type and input
 function checkRating(rating) {
   const errors = {};
   let valid = true;
@@ -47,7 +48,11 @@ function getRatings() {
   return data.getRatings();
 }
 
-function addRating(rating) {
+// Checks the new rating with checkRating first.
+// If anything is wrong, returns a failed Promise with a 400 error
+// so the controller's .catch sends the error messages back.
+// If it's valid, passes it to the data layer to save in MongoDB.
+function addRating(rating) {function addRating(rating) {
   const check = checkRating(rating);
   if (!check.valid) {
     return fail(makeError(400, "Please fix the errors below.", check.errors));
@@ -63,5 +68,6 @@ function deleteRating(id) {
     return deleted;
   });
 }
+// makes it so it can be available when we do the require stuff, specifically the functions
 
 module.exports = { getRatings, addRating, deleteRating };
