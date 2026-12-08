@@ -172,13 +172,19 @@ function showGames() {
         const away = game.competitors[1];   
         // the short name we save with a rating, like "LAL @ BOS, Sun, Dec 7"
         const label = `${away.team.abbreviation} @ ${home.team.abbreviation}, ${niceDate(event.date)}`;
+
+        let rateButton = `<p class="muted">You can rate this game after it ends.</p>`;
+        if (game.status.type.completed) {
+          rateButton = `<button type="button" class="outline" onclick="pickGame('${label}')">Rate this game</button>`;
+        }
+
         // one card per game: status, each team and score, and a button that picks this game to rate
         cards += `
           <div class="card game">
             <p class="status">${game.status.type.shortDetail}</p>
             <p><span>${away.team.displayName}</span><strong>${scoreOf(away)}</strong></p>
             <p><span>${home.team.displayName}</span><strong>${scoreOf(home)}</strong></p>
-            <button type="button" class="outline" onclick="pickGame('${label}')">Rate this game</button>
+            ${rateButton}
           </div>`;
       });
       // shows the cards, or a message if there were no games that day

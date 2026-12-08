@@ -44,6 +44,7 @@ function checkRating(rating) {
   return { valid, errors };
 }
 
+//calls the functions from data.js
 function getRatings() {
   return data.getRatings();
 }
@@ -57,7 +58,12 @@ function addRating(rating) {
   if (!check.valid) {
     return fail(makeError(400, "Please fix the errors below.", check.errors));
   }
-  return data.addRating(rating);
+  return data.findRatingByGame(rating.game).then((existing)=>{
+    if(existing){
+      throw makeError (409, "This game already has a rating.", {game: "You already rated this game. Delete the old rating to rate it again"});
+    }
+    return data.addRating(rating);
+  });
 }
 
 function deleteRating(id) {

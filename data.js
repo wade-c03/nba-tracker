@@ -11,6 +11,11 @@ function addRating(rating) {
 
 function deleteRating(id) {
   return models.Rating.findByIdAndDelete(id);
+
 }
 
-module.exports = { getRatings, addRating, deleteRating };
+function findRatingByGame(game){
+  return models.Rating.findOne({game:game});
+}
+
+module.exports = { getRatings, addRating, deleteRating, findRatingByGame };
